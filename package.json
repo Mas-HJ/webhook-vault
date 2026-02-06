@@ -1,0 +1,23 @@
+{
+  "name": "webhook-vault",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev --workspace=@webhook-vault/api",
+    "dev:dashboard": "npm run dev --workspace=@webhook-vault/dashboard",
+    "build:api": "npm run build --workspace=@webhook-vault/api",
+    "build:dashboard": "npm run build --workspace=@webhook-vault/dashboard",
+    "db:generate": "npm run db:generate --workspace=@webhook-vault/api",
+    "db:push": "npm run db:push --workspace=@webhook-vault/api",
+    "db:studio": "npm run db:studio --workspace=@webhook-vault/api",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0"
+  }
+}

@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.env
+.env.local
+*.log
+.DS_Store
+.next/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+Thumbs.db
+
+# Prisma
+apps/api/prisma/*.db
+apps/api/prisma/*.db-journal
+
+# Build outputs
+apps/api/dist/
+apps/dashboard/.next/
+packages/shared/dist/

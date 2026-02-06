@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Endpoint {
+  id          String   @id @default(cuid())
+  url         String
+  description String?
+  secret      String   // HMAC secret for signing payloads
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  deliveries Delivery[]
+
+  @@index([isActive])
+}
+
+model Delivery {
+  id             String    @id @default(cuid())
+  endpointId     String
+  eventType      String
+  payload        Json
+  idempotencyKey String?   @unique // Prevent duplicate deliveries
+
+  status         String    @default("pending") // pending, processing, success, failed
+  attempts       Int       @default(0)
+  maxAttempts    Int       @default(5)
+  lastError      String?
+  lastStatusCode Int?
+
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  nextRetryAt    DateTime?
+  completedAt    DateTime?
+
+  endpoint Endpoint @relation(fields: [endpointId], references: [id], onDelete: Cascade)
+
+  @@index([endpointId])
+  @@index([status, nextRetryAt])
+  @@index([createdAt])
+}
+
+model ApiKey {
+  id          String   @id @default(cuid())
+  name        String
+  keyHash     String   @unique // Store hashed version only
+  keyPrefix   String   // First 8 chars for identification (e.g., "wv_live_")
+  isActive    Boolean  @default(true)
+  lastUsedAt  DateTime?
+  createdAt   DateTime @default(now())
+
+  @@index([keyHash])
+}
